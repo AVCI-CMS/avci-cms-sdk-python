@@ -1,47 +1,38 @@
-# AVCI CMS Python SDK
+# AVCI CMS Python SDK (`avcicms`)
 
-The official Python SDK for AVCI CMS. Built with `httpx` and `Pydantic` to provide both synchronous and asynchronous support for modern Python applications (like FastAPI and Django).
+Official synchronous and asynchronous Python SDK for AVCI CMS REST APIs using the `x-avcicms-*` header standard.
 
-## 🚀 Getting Started
-
-**Important:** Before using the SDK, you must create an account and a project on the [AVCI CMS App](https://app.avcicms.com). Once your project is created, you will be able to generate your `API Key` and `Client ID`.
-
-### Installation
+## Installation
 
 ```bash
 pip install avcicms
-# or with poetry
-poetry add avcicms
 ```
 
-### Usage
+## Quick Start
 
-#### Asynchronous Usage (FastAPI, Starlette)
-```python
-from avcicms import AsyncAvciCMS
-
-async def fetch_posts():
-    cms = AsyncAvciCMS(api_key="YOUR_API_KEY", project_id="YOUR_PROJECT_ID")
-    posts = await cms.content.find_many("posts")
-    print(posts)
-```
-
-#### Synchronous Usage (Django, Scripts)
 ```python
 from avcicms import AvciCMS
 
-def fetch_posts():
-    cms = AvciCMS(api_key="YOUR_API_KEY", project_id="YOUR_PROJECT_ID")
-    posts = cms.content.find_many("posts")
-    print(posts)
+cms = AvciCMS(
+    client_id="YOUR_WORKSPACE_CLIENT_UUID",
+    secret_key="sk_live_...",  # Server-side: sent via x-avcicms-secret-key
+    language="tr",
+)
+
+posts = cms.content.find_many("blog")
+menus = cms.workspace.get_menus()
 ```
 
-## Features
-- Sync and Async clients (`httpx` based)
-- Pydantic models for type safety
-- Built-in Error Handling (`AvciAPIError`, `UnauthorizedError`, etc.)
+### Async Usage
 
-## Resources
-- **Documentation & Guides:** https://doc.avcicms.com
-- **Official Website:** https://avcicms.com
-- **Help Center:** https://avcicms.com/resources/help-center
+```python
+from avcicms import AsyncAvciCMS
+
+cms = AsyncAvciCMS(
+    client_id="YOUR_WORKSPACE_CLIENT_UUID",
+    api_key="pk_live_...",  # Client/public: sent via x-avcicms-api-key
+    language="en",
+)
+
+settings = await cms.workspace.get_settings()
+```
